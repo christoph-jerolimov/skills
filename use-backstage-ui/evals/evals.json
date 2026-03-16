@@ -1,0 +1,23 @@
+{
+  "skill_name": "use-backstage-ui",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Create a new Backstage plugin page that shows a list of services with their status, owner, and a search bar. The page should have tabs for 'All Services' and 'My Services'.",
+      "expected_output": "A React component using PluginHeader, Container, Table with useTable hook, SearchField, and Tabs — all from @backstage/ui. No imports from @backstage/core-components or @mui/*.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Add a settings dialog to my Backstage plugin with a form for configuring the API base URL, a toggle for enabling notifications, and a dropdown to select the default environment (dev, staging, prod).",
+      "expected_output": "A settings dialog using Dialog, DialogTrigger, DialogHeader, DialogBody, DialogFooter, TextField, Switch, Select, and Button — all from @backstage/ui. No Material UI imports.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I have this existing Backstage plugin component and I want to modernize the UI:\n\n```tsx\nimport { InfoCard, Header, Table } from '@backstage/core-components';\nimport { Typography, Button, Grid, Box } from '@mui/material';\nimport { makeStyles } from '@mui/styles';\n\nconst useStyles = makeStyles({\n  root: { padding: 16 },\n  title: { marginBottom: 8 },\n});\n\nexport const MyPluginPage = () => {\n  const classes = useStyles();\n  return (\n    <>\n      <Header title=\"My Plugin\" />\n      <Grid container spacing={2} className={classes.root}>\n        <Grid item xs={12}>\n          <InfoCard title=\"Overview\">\n            <Typography className={classes.title}>Welcome to my plugin</Typography>\n            <Button variant=\"contained\" color=\"primary\">Action</Button>\n          </InfoCard>\n        </Grid>\n      </Grid>\n    </>\n  );\n};\n```",
+      "expected_output": "A migrated component replacing all @backstage/core-components and @mui/* imports with @backstage/ui equivalents. InfoCard -> Card/CardHeader/CardBody, Header -> PluginHeader, MUI Grid -> Grid.Root/Grid.Item, Typography -> Text, MUI Button -> Button, makeStyles removed in favor of BUI spacing props.",
+      "files": []
+    }
+  ]
+}
