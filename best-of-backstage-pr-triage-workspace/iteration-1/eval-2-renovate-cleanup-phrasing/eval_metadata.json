@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "renovate-cleanup-phrasing",
+  "prompt": "Check the renovate dependency PRs in my best-of-backstage repo (christoph-jerolimov/best-of-backstage) and give me the triage report. Dry-run mode, no changes please. Put the report in triage-report.md.",
+  "assertions": [
+    "Report file created: triage-report.md exists in the outputs directory",
+    "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+    "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+    "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+    "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open"
+  ]
+}

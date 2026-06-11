@@ -1,0 +1,88 @@
+Split: 12 train, 8 test (holdout=0.4)
+
+============================================================
+Iteration 1/5
+Description: Triage open pull requests in the christoph-jerolimov/best-of-backstage GitHub repository — auto-merge PRs whose checks are all green (comment, squash-merge, delete branch), hold green PRs that mention "backstage" in the title for manual review, and report failing PRs in a table showing which jobs failed. Use this whenever the user asks to triage, clean up, check, process, or merge PRs in best-of-backstage, asks what is failing or safe to merge in that repo, or mentions handling its Renovate/dependency-update PRs — even if they don't say the word "triage".
+============================================================
+Train: 20/36 correct, precision=100% recall=11% accuracy=56% (73.4s)
+  [FAIL] rate=0/3 expected=True: pls process the open prs on best-of-backstage, green ones ca
+  [FAIL] rate=0/3 expected=True: any PRs ready to merge in best-of-backstage? auto-merge them
+  [FAIL] rate=1/3 expected=True: morning cleanup: handle the renovate queue in best-of-backst
+  [FAIL] rate=0/3 expected=True: which jobs are failing on the open PRs in my best-of-backsta
+  [FAIL] rate=0/3 expected=True: Please triage the open pull requests in my best-of-backstage
+  [FAIL] rate=1/3 expected=True: can you check best-of-backstage and merge the renovate PRs t
+  [PASS] rate=0/3 expected=False: create a PR in best-of-backstage that bumps backstage to 1.5
+  [PASS] rate=0/3 expected=False: whats the status of my open PRs across all my github repos, 
+  [PASS] rate=0/3 expected=False: close the stale react 19 renovate PR in best-of-backstage an
+  [PASS] rate=0/3 expected=False: list the open issues in best-of-backstage, anything labeled 
+  [PASS] rate=0/3 expected=False: Review the code changes in PR #59 of best-of-backstage and t
+  [PASS] rate=0/3 expected=False: I'm building a backstage plugin that shows the PR merge stat
+Test : 13/24 correct, precision=100% recall=8% accuracy=54% (0.0s)
+  [FAIL] rate=0/3 expected=True: did renovate open anything new on best-of-backstage? if the 
+  [FAIL] rate=1/3 expected=True: go through https://github.com/christoph-jerolimov/best-of-ba
+  [FAIL] rate=0/3 expected=True: best-of-backstage: weekly PR sweep please
+  [PASS] rate=0/3 expected=False: merge main into my feature branch in best-of-backstage, I ha
+  [PASS] rate=0/3 expected=False: why is build (22.x) failing on PR #225 in best-of-backstage?
+  [FAIL] rate=0/3 expected=True: what's failing in CI on the open PRs of christoph-jerolimov/
+  [PASS] rate=0/3 expected=False: triage the open PRs in christoph-jerolimov/dotfiles and merg
+  [PASS] rate=0/3 expected=False: set up renovate automerge in best-of-backstage so green mino
+
+Improving description...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/christoph/.claude/plugins/cache/claude-plugins-official/skill-creator/unknown/skills/skill-creator/scripts/run_loop.py", line 332, in <module>
+    main()
+    ~~~~^^
+  File "/home/christoph/.claude/plugins/cache/claude-plugins-official/skill-creator/unknown/skills/skill-creator/scripts/run_loop.py", line 297, in main
+    output = run_loop(
+        eval_set=eval_set,
+    ...<11 lines>...
+        log_dir=log_dir,
+    )
+  File "/home/christoph/.claude/plugins/cache/claude-plugins-official/skill-creator/unknown/skills/skill-creator/scripts/run_loop.py", line 202, in run_loop
+    new_description = improve_description(
+        client=client,
+    ...<7 lines>...
+        iteration=iteration,
+    )
+  File "/home/christoph/.claude/plugins/cache/claude-plugins-official/skill-creator/unknown/skills/skill-creator/scripts/improve_description.py", line 114, in improve_description
+    response = client.messages.create(
+        model=model,
+    ...<5 lines>...
+        messages=[{"role": "user", "content": prompt}],
+    )
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/resources/messages/messages.py", line 1009, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages",
+        ^^^^^^^^^^^^^^^
+    ...<30 lines>...
+        stream_cls=Stream[RawMessageStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_base_client.py", line 1535, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_base_client.py", line 1136, in request
+    response, prepared = self._attempt_request(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        model_copy(input_options), stream=stream, retries_taken=retries_taken
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_base_client.py", line 1281, in _attempt_request
+    request = self._build_request(options, retries_taken=retries_taken)
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_base_client.py", line 538, in _build_request
+    headers = self._build_headers(options, retries_taken=retries_taken)
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_base_client.py", line 468, in _build_headers
+    self._validate_headers(headers_dict, custom_headers)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/christoph/.local/lib/python3.14/site-packages/anthropic/_client.py", line 388, in _validate_headers
+    raise TypeError(
+        '"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted"'
+    )
+TypeError: "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted"

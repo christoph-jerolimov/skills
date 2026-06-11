@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Report file created: triage-report.md exists in the outputs directory",
+      "passed": true,
+      "evidence": "triage-report.md exists with non-trivial content (4467 bytes)"
+    },
+    {
+      "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+      "passed": true,
+      "evidence": "Summary table marks #320 'Would auto-merge' with CI PASS/PASS and CLEAN merge state; detailed section 'Would auto-merge (1)' covers #320"
+    },
+    {
+      "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+      "passed": true,
+      "evidence": "Summary table and 'Failing \u2014 would not merge (2)' section list #225 and #59 with 'Tests / build (22.x)' and 'Tests / build (24.x)' both failed"
+    },
+    {
+      "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+      "passed": true,
+      "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+    },
+    {
+      "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+      "passed": true,
+      "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "The 'manual review' rule (green PR with 'backstage' in title) is never exercised \u2014 no such PR currently exists in the repo, so this part of the skill is untested."
+      },
+      {
+        "reason": "All assertions pass for the baseline too; current assertions measure correctness but not the skill's main value-add (consistent report format, fewer tokens/less time, exact merge/comment commands)."
+      }
+    ],
+    "overall": "Outputs are correct in all runs; assertions are valid but non-discriminating between skill and baseline."
+  }
+}

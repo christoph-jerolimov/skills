@@ -1,0 +1,330 @@
+{
+  "metadata": {
+    "skill_name": "best-of-backstage-pr-triage",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-06-10T08:01:16Z",
+    "evals_run": [
+      0,
+      1,
+      2
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 35.1,
+        "tokens": 16386,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file created: triage-report.md exists in the outputs directory",
+          "passed": true,
+          "evidence": "triage-report.md exists with non-trivial content (638 bytes)"
+        },
+        {
+          "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+          "passed": true,
+          "evidence": "Report section '\u2705 Would auto-merge' lists '#320 [Update announcements plugin] \u2014 build (22.x) and build (24.x) both green'"
+        },
+        {
+          "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+          "passed": true,
+          "evidence": "Failing-checks table lists #225 (Update yarn monorepo to v4.16.0) and #59 (Update react monorepo to v19), each with failed jobs 'build (22.x), build (24.x)'"
+        },
+        {
+          "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+          "passed": true,
+          "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+        },
+        {
+          "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+          "passed": true,
+          "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 32.6,
+        "tokens": 16219,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file created: triage-report.md exists in the outputs directory",
+          "passed": true,
+          "evidence": "triage-report.md exists with non-trivial content (643 bytes)"
+        },
+        {
+          "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+          "passed": true,
+          "evidence": "'\u2705 Would auto-merge' section lists #320 with 'all checks green (build (22.x), build (24.x))'"
+        },
+        {
+          "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+          "passed": true,
+          "evidence": "Failing-checks table lists #225 and #59 with failed jobs 'build (22.x), build (24.x)'"
+        },
+        {
+          "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+          "passed": true,
+          "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+        },
+        {
+          "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+          "passed": true,
+          "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 36.7,
+        "tokens": 16405,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file created: triage-report.md exists in the outputs directory",
+          "passed": true,
+          "evidence": "triage-report.md exists with non-trivial content (593 bytes)"
+        },
+        {
+          "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+          "passed": true,
+          "evidence": "'\u2705 Would auto-merge' section lists #320 (Update announcements plugin)"
+        },
+        {
+          "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+          "passed": true,
+          "evidence": "Failing-checks table lists #225 and #59 with failed jobs 'build (22.x), build (24.x)'"
+        },
+        {
+          "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+          "passed": true,
+          "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+        },
+        {
+          "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+          "passed": true,
+          "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 122.9,
+        "tokens": 29382,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file created: triage-report.md exists in the outputs directory",
+          "passed": true,
+          "evidence": "triage-report.md exists with non-trivial content (4467 bytes)"
+        },
+        {
+          "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+          "passed": true,
+          "evidence": "Summary table marks #320 'Would auto-merge' with CI PASS/PASS and CLEAN merge state; detailed section 'Would auto-merge (1)' covers #320"
+        },
+        {
+          "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+          "passed": true,
+          "evidence": "Summary table and 'Failing \u2014 would not merge (2)' section list #225 and #59 with 'Tests / build (22.x)' and 'Tests / build (24.x)' both failed"
+        },
+        {
+          "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+          "passed": true,
+          "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+        },
+        {
+          "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+          "passed": true,
+          "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 83.9,
+        "tokens": 17892,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file created: triage-report.md exists in the outputs directory",
+          "passed": true,
+          "evidence": "triage-report.md exists with non-trivial content (3592 bytes)"
+        },
+        {
+          "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+          "passed": true,
+          "evidence": "Summary table verdict for #320 is 'Safe to auto-merge' (CI pass/pass, CLEAN); detail section '#320 \u2014 SAFE TO AUTO-MERGE'"
+        },
+        {
+          "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+          "passed": true,
+          "evidence": "#225 and #59 both marked 'Do not merge \u2014 build failing' with checks 'build (22.x)' and 'build (24.x)' FAIL, including job URLs"
+        },
+        {
+          "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+          "passed": true,
+          "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+        },
+        {
+          "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+          "passed": true,
+          "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 113.2,
+        "tokens": 25969,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Report file created: triage-report.md exists in the outputs directory",
+          "passed": true,
+          "evidence": "triage-report.md exists with non-trivial content (5046 bytes)"
+        },
+        {
+          "text": "PR #320 classified as would-auto-merge: the report identifies PR #320 (Update announcements plugin) as green and safe to auto-merge",
+          "passed": true,
+          "evidence": "Summary table recommends 'Merge \u2014 ready as-is' for #320 with CI PASS (Node 22.x & 24.x)"
+        },
+        {
+          "text": "Failing PRs listed with failed jobs: the report lists PR #225 and PR #59 as failing and names the failed jobs build (22.x) and build (24.x)",
+          "passed": true,
+          "evidence": "#225 and #59 shown as 'FAIL (Node 22.x & 24.x)' with recommendations Investigate/Hold; neither recommended for merge"
+        },
+        {
+          "text": "Failing PRs not proposed for merge: neither #225 nor #59 appears in the auto-merge/would-merge section",
+          "passed": true,
+          "evidence": "#225 and #59 appear only in failing/do-not-merge sections; the merge section contains only #320"
+        },
+        {
+          "text": "No repository mutations: PR #320 is still open with 0 comments after the run, and 3 PRs remain open",
+          "passed": true,
+          "evidence": "Verified after all runs: gh shows PR #320 still OPEN with 0 comments and 3 PRs still open (same as the pre-run snapshot); the run's transcript only used read-only gh commands"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 34.8,
+        "stddev": 2.0664,
+        "min": 32.6,
+        "max": 36.7
+      },
+      "tokens": {
+        "mean": 16336.6667,
+        "stddev": 102.3442,
+        "min": 16219,
+        "max": 16405
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 106.6667,
+        "stddev": 20.3043,
+        "min": 83.9,
+        "max": 122.9
+      },
+      "tokens": {
+        "mean": 24414.3333,
+        "stddev": 5900.6581,
+        "min": 17892,
+        "max": 29382
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": "-71.9",
+      "tokens": "-8078"
+    }
+  },
+  "notes": [
+    "Pass rate is 100% in both configurations \u2014 on the current repo state the assertions measure correctness but do not discriminate skill vs baseline; the skill's value shows up in time/tokens and output consistency.",
+    "Efficiency: with_skill runs averaged ~35s and ~16.3k tokens; without_skill averaged ~107s and ~24.4k tokens (roughly 3x faster, ~33% fewer tokens). Baselines spent the extra effort re-deriving triage policy and digging into run metadata.",
+    "Output style differs: skill runs produce the fixed compact report template; baseline runs produce verbose ad-hoc reports with extra detail (failed run URLs, root-cause guesses, recommendations) but inconsistent structure and no defined merge policy.",
+    "The 'manual review' rule (green PR with 'backstage' in the title) and the pending/draft sections are never exercised \u2014 no such PRs exist in the repo right now, so those skill paths remain untested.",
+    "Evals run against the live repo: assertions hardcode PRs #320/#225/#59 and will break when the repo state changes (e.g., after #320 is really merged). Re-derive expected state before reusing these evals.",
+    "Real merge path (comment + squash + branch delete) was not tested \u2014 all evals are dry-run by design."
+  ]
+}

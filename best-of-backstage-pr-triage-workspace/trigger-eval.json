@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Please triage the open pull requests in my best-of-backstage repo and merge whatever is safe.",
+    "should_trigger": true
+  },
+  {
+    "query": "can you check best-of-backstage and merge the renovate PRs that are green? delete the branches afterwards too",
+    "should_trigger": true
+  },
+  {
+    "query": "what's failing in CI on the open PRs of christoph-jerolimov/best-of-backstage? and which dependency updates can go in?",
+    "should_trigger": true
+  },
+  {
+    "query": "go through https://github.com/christoph-jerolimov/best-of-backstage pulls, land the safe ones and give me a table of the broken ones with the failing jobs",
+    "should_trigger": true
+  },
+  {
+    "query": "morning cleanup: handle the renovate queue in best-of-backstage please, dry run first so I can see what you'd merge",
+    "should_trigger": true
+  },
+  {
+    "query": "any PRs ready to merge in best-of-backstage? auto-merge them if checks pass, but leave the backstage framework bumps for me to review",
+    "should_trigger": true
+  },
+  {
+    "query": "pls process the open prs on best-of-backstage, green ones can go in, tell me whats broken on the rest",
+    "should_trigger": true
+  },
+  {
+    "query": "did renovate open anything new on best-of-backstage? if the build is green just land it",
+    "should_trigger": true
+  },
+  {
+    "query": "best-of-backstage: weekly PR sweep please",
+    "should_trigger": true
+  },
+  {
+    "query": "which jobs are failing on the open PRs in my best-of-backstage repo? I want a quick overview table",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the code changes in PR #59 of best-of-backstage and tell me whether the react 19 migration is actually feasible or if I should close it",
+    "should_trigger": false
+  },
+  {
+    "query": "create a PR in best-of-backstage that bumps backstage to 1.52, I already have the changes locally on branch upgrade-1.52",
+    "should_trigger": false
+  },
+  {
+    "query": "triage the open PRs in christoph-jerolimov/dotfiles and merge the green ones",
+    "should_trigger": false
+  },
+  {
+    "query": "why is build (22.x) failing on PR #225 in best-of-backstage? pull the workflow logs and find the root cause of the yarn upgrade failure",
+    "should_trigger": false
+  },
+  {
+    "query": "set up renovate automerge in best-of-backstage so green minor updates merge automatically without me",
+    "should_trigger": false
+  },
+  {
+    "query": "merge main into my feature branch in best-of-backstage, I have conflicts in yarn.lock",
+    "should_trigger": false
+  },
+  {
+    "query": "list the open issues in best-of-backstage, anything labeled bug",
+    "should_trigger": false
+  },
+  {
+    "query": "whats the status of my open PRs across all my github repos, also the ones where I'm requested as reviewer",
+    "should_trigger": false
+  },
+  {
+    "query": "close the stale react 19 renovate PR in best-of-backstage and tell renovate not to recreate it",
+    "should_trigger": false
+  },
+  {
+    "query": "I'm building a backstage plugin that shows the PR merge status of a component, where do I start?",
+    "should_trigger": false
+  }
+]
